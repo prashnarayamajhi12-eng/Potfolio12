@@ -632,3 +632,131 @@ textarea {
         width: 100%;
     }
 }
+
+
+/* ========================================
+   PORTFOLIO HTML CLASS COMPATIBILITY
+   These selectors match the class names
+   used in the current index.html.
+======================================== */
+
+/* HERO: match .hero-content and .hero-visual in HTML */
+.hero-content {
+    min-width: 0;
+}
+
+.hero-content h1 {
+    color: var(--dark);
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.2;
+    margin: 12px 0 18px;
+    overflow-wrap: anywhere;
+}
+
+.hero-content h2 {
+    color: var(--purple-dark);
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    margin-bottom: 22px;
+}
+
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+/* ABOUT: make the wrapper a two-column layout, as intended by the HTML */
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+    gap: 25px;
+    align-items: start;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.about-text {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+/* PROJECTS: HTML uses .projects-grid (plural), not .project-grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.project-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.project-label {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Keep long project titles and descriptions from overflowing */
+.project-card h3,
+.project-card p {
+    overflow-wrap: anywhere;
+}
+
+/* TABLET AND MOBILE FIXES FOR THE ACTUAL HTML CLASS NAMES */
+@media (max-width: 850px) {
+    .about-content {
+        grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-visual {
+        grid-row: 1;
+    }
+
+    .about-content,
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-card {
+        padding: 22px;
+    }
+
+    .project-top {
+        align-items: flex-start;
+    }
+}
